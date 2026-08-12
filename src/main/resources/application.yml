@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: lakbay-consumer-service
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 200ms
+      connect-timeout: 200ms
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: ${LAKBAY_CONSUMER_GROUP_ID:lakbay-consumer-service}
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+
+lakbay:
+  cache:
+    origin-connection:
+      key-prefix: origin-to-dest
+      ttl-seconds: ${LAKBAY_ORIGIN_CONNECTION_CACHE_TTL_SECONDS:86400}
+      kafka-topic: ${LAKBAY_ORIGIN_CONNECTION_CACHE_TOPIC:lakbay.origin-connection.cache}
+
+logging:
+  level:
+    com.lakbay.consumer_service: INFO
