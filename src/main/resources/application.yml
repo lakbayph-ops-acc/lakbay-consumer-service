@@ -6,8 +6,8 @@ spring:
       host: ${REDIS_HOST:localhost}
       port: ${REDIS_PORT:6379}
       password: ${REDIS_PASSWORD:}
-      timeout: 200ms
-      connect-timeout: 200ms
+      timeout: 2s
+      connect-timeout: 2s
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     consumer:
@@ -15,6 +15,26 @@ spring:
       auto-offset-reset: earliest
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+
+server:
+  address: 0.0.0.0
+  # Railway injects PORT; local default 8080
+  port: ${PORT:8084}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+  health:
+    # Consumer SoT is Redis + Kafka — fail health when either is down.
+    redis:
+      enabled: true
+    kafka:
+      enabled: true
 
 lakbay:
   cache:
