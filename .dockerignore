@@ -1,0 +1,10 @@
+target/
+.git/
+.idea/
+.DS_Store
+*.log
+*.md
+
+
+# Allow the JAR file to be included
+!target/lakbay-consumer-service-0.0.1-SNAPSHOT.jar
